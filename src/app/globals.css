@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #0D7377;
+  --color-teal-light: #14FFEC;
+  --color-teal-mid: #17A589;
+  --color-teal-dark: #0a5f62;
+  --font-inter: "Inter", sans-serif;
+  --font-lora: "Lora", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f9f9fc;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e8e8f0;
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .font-lora {
+    font-family: var(--font-lora);
+  }
+
+  .text-teal {
+    color: var(--color-teal);
+  }
+
+  .bg-teal {
+    background-color: var(--color-teal);
+  }
+
+  .border-teal {
+    border-color: var(--color-teal);
+  }
+}
+
+/* Logo Scroll Animation */
+@keyframes scrollLogos {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.logos-scroller {
+  animation: scrollLogos 22s linear infinite;
+}
+
+/* Float animations for hero cards */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+.float-card {
+  animation: floatCard 3.5s ease-in-out infinite;
+}
+.float-card-delay {
+  animation: floatCard 3.5s ease-in-out 1.5s infinite;
+}
+.float-bubble {
+  animation: floatBubble 4s ease-in-out infinite;
+}
+.float-bubble-1 {
+  animation: floatBubble 4s ease-in-out 0.5s infinite;
+}
+.float-bubble-2 {
+  animation: floatBubble 4s ease-in-out 2s infinite;
+}
+.float-bubble-3 {
+  animation: floatBubble 4s ease-in-out 1s infinite;
+}
+
+/* Progress bar fill */
+@keyframes progressGrow {
+  from { width: 0%; }
+  to   { width: 86%; }
+}
+.progress-fill {
+  animation: progressGrow 2s ease forwards;
+}
+
+/* Pulse step */
+@keyframes pulse-step {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.15); opacity: 0.7; }
+}
+.pulse-step {
+  animation: pulse-step 1.5s ease-in-out infinite;
+}
+
+/* Dropdown panel animation */
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-dropdown {
+  animation: dropdownIn 0.18s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Fade in up for hero */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 0.7s ease both;
+}
+.animate-fadeInUp-1 { animation: fadeInUp 0.7s 0.1s ease both; }
+.animate-fadeInUp-2 { animation: fadeInUp 0.7s 0.2s ease both; }
+.animate-fadeInUp-3 { animation: fadeInUp 0.7s 0.3s ease both; }
+
+/* Slide in from right for Toast */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
